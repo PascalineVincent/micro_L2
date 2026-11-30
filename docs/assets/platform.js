@@ -4,7 +4,7 @@
    ============================================================ */
 (function () {
   'use strict';
-  var PV = window.PV = { EX: [], NOTIONS: {}, version: '1.0' };
+  var PV = window.PV = { EX: [], NOTIONS: {}, INTERP: {}, version: '1.1' };
   var STORE_KEY = 'microplat:v1';
 
   /* ---------------- utilitaires ---------------- */
@@ -319,10 +319,17 @@
       checkBtn.disabled = true; if (ans) ans.disabled = true;
       box.classList.add('pv-done');
     }
+    function interpHtml(P) {
+      var it = def.interp || (PV.INTERP && (PV.INTERP[ctx.id + '#' + ctx.idx] || (ctx.idx == null ? PV.INTERP[ctx.id] : null)));
+      if (!it) return '';
+      if (typeof it === 'function') it = it(P);
+      if (!(it instanceof Array)) it = [it];
+      return '<div class="pv-interp"><strong>Interpr\u00e9tation \u00e9conomique</strong><ul>' + it.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul></div>';
+    }
     function showSolution() {
       if (!def.steps) return; box._sol = true;
       var r = rec(ctx.id); r.sol = true; saveStore(store);
-      var st = def.steps(P); solBox.innerHTML = '<div class="pv-sol"><strong>Correction d\u00e9taill\u00e9e</strong><ol>' + st.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol></div>';
+      var st = def.steps(P); solBox.innerHTML = '<div class="pv-sol"><strong>Correction d\u00e9taill\u00e9e</strong><ol>' + st.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol></div>' + interpHtml(P);
       typeset(solBox); showReview(); ctx.onChange();
       if (cv && def.reveal) redraw(Object.assign({}, def.reveal(P)));
     }
@@ -411,7 +418,7 @@
     }
     defs.forEach(function (d, i) {
       var ctx = {
-        id: ex.id, onChange: function () { saveStore(store); refreshState(); onChange(); },
+        id: ex.id, idx: ex.parts ? i : null, onChange: function () { saveStore(store); refreshState(); onChange(); },
         partSolved: function (clean) {
           nSolved++; if (!clean) allClean = false;
           if (built[i + 1]) built[i + 1]._lock(false);

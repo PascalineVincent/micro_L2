@@ -60,3 +60,7 @@
 @media (max-width:600px){.pv-input{min-width:0;width:100%}}
 
 .navbar-nav .nav-link{white-space:nowrap}
+
+.pv-interp{border-left:3px solid var(--pv-blue,#3D6C99);background:#F2F6FB;padding:.5rem .85rem;margin:.6rem 0;color:#1F3A5A;font-size:.93rem}
+.pv-interp ul{margin:.2rem 0 .2rem 1.1rem;padding:0}
+.pv-interp li{margin:.25rem 0}

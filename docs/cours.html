@@ -354,6 +354,29 @@ window.Quarto = {
 </div>
 </section>
 </section>
+<section id="régulation-et-double-marge" class="level2 pv-sectionh">
+<h2 class="pv-sectionh anchored" data-anchor-id="régulation-et-double-marge">Régulation et double marge</h2>
+<section id="trinome" class="level3">
+<h3 class="anchored" data-anchor-id="trinome">Trinôme du second degré et discriminant Δ</h3>
+<p>Pour <span class="math inline">Aq^2+Bq+C=0</span> : <span class="math inline">\Delta=B^2-4AC</span>. Si <span class="math inline">\Delta&gt;0</span> : deux racines <span class="math inline">q_\pm=\dfrac{-B\pm\sqrt\Delta}{2A}</span> ; si <span class="math inline">\Delta=0</span> : une racine double <span class="math inline">-\dfrac{B}{2A}</span> ; si <span class="math inline">\Delta&lt;0</span> : aucune racine réelle. Relations de Viète : <span class="math inline">q_++q_-=-\dfrac BA</span>, <span class="math inline">q_+q_-=\dfrac CA</span> (très utile pour contrôler).</p>
+<p>Exemple : <span class="math inline">\pi(q)=0</span> pour <span class="math inline">C(q)=cq+F</span>, <span class="math inline">P(q)=a-q</span> donne <span class="math inline">q^2-(a-c)q+F=0</span>, donc <span class="math inline">A=1</span>, <span class="math inline">B=-(a-c)</span>, <span class="math inline">C=F</span> et <span class="math inline">\Delta=(a-c)^2-4F</span>.</p>
+</section>
+<section id="regule" class="level3">
+<h3 class="anchored" data-anchor-id="regule">Monopole régulé (tarification au coût moyen)</h3>
+<p>Le régulateur maximise <span class="math inline">W=U(q)-C(q)</span> sous <span class="math inline">\pi\ge0</span>. Sans contrainte, l’optimum est <span class="math inline">q_c=a-c</span> mais <span class="math inline">\pi(q_c)=-F&lt;0</span> : la contrainte est saturée, <span class="math inline">\pi(q)=0\iff P(q)=CM(q)</span>, soit <span class="math inline">q^2-(a-c)q+F=0</span>. On retient la plus grande racine : <span class="math display">q_r=\frac{(a-c)+\sqrt\Delta}{2},\quad p_r=\frac{(a+c)-\sqrt\Delta}{2},\quad W_r=\frac{q_r^2}{2},\quad DWL_r=\frac{[(a-c)-\sqrt\Delta]^2}{8}.</span> Existence : <span class="math inline">\Delta\ge0\iff F\le\dfrac{(a-c)^2}{4}</span>. Cas limites : <span class="math inline">F\to0</span> (concurrence), <span class="math inline">\Delta=0</span> (monopole libre).</p>
+<div class="pv-pitfall">
+<p><strong>Piège classique.</strong> Prendre la petite racine <span class="math inline">q_-</span> (profit nul aussi, mais bien-être plus faible), ou oublier le facteur 4 dans <span class="math inline">\Delta=B^2-4AC</span>.</p>
+</div>
+</section>
+<section id="nash" class="level3">
+<h3 class="anchored" data-anchor-id="nash">Meilleure réponse et équilibre en prix</h3>
+<p>Un équilibre de Nash en prix est un couple de prix où chacun est sa meilleure réponse à l’autre : on dérive le profit de chaque joueur par rapport à <em>son</em> prix en tenant l’autre fixe (CPO et CSO), puis on résout le système des deux meilleures réponses (intersection des deux droites dans le plan <span class="math inline">(p_1,p_2)</span>).</p>
+</section>
+<section id="doublemarge" class="level3">
+<h3 class="anchored" data-anchor-id="doublemarge">Double marge et intégration verticale</h3>
+<p>Deux monopoles vendent des intrants complémentaires : <span class="math inline">p=m_1p_1+m_2p_2</span>, <span class="math inline">\pi_i=m_ip_i\,(a-m_1p_1-m_2p_2)-F</span>. En posant <span class="math inline">x_i=m_ip_i</span> : meilleures réponses <span class="math inline">x_1=\dfrac{a-x_2}{2}</span>, <span class="math inline">x_2=\dfrac{a-x_1}{2}</span>, d’où <span class="math inline">x_i=\dfrac a3</span>, <span class="math inline">p=\dfrac{2a}{3}</span>, <span class="math inline">q=\dfrac a3</span>, <span class="math inline">\pi_i=\dfrac{a^2}{9}-F</span>. Après fusion : <span class="math inline">p=\dfrac a2</span>, <span class="math inline">q=\dfrac a2</span>, <span class="math inline">\Pi=\dfrac{a^2}{4}-2F</span>. Le prix baisse et le bien-être augmente de <span class="math inline">\dfrac{7a^2}{72}</span> : chaque monopole ignore l’effet de sa marge sur la demande adressée à l’autre (externalité).</p>
+</section>
+</section>
 <section id="pour-aller-plus-loin" class="level2 pv-sectionh">
 <h2 class="pv-sectionh anchored" data-anchor-id="pour-aller-plus-loin">Pour aller plus loin</h2>
 <p>Varian, <em>Introduction à la microéconomie</em> : chapitres sur les préférences et l’utilité, la demande, le surplus du consommateur, les coûts, l’offre de la firme concurrentielle et le monopole.</p>
@@ -769,7 +792,7 @@ window.Quarto = {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Microéconomie · [Pascaline Vincent - Cours de Lionel Richefort]</p>
+<p>Microéconomie · Pascaline Vincent [Cours de Lionel Richefort]</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
