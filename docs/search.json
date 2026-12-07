@@ -1,5 +1,19 @@
 [
   {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Microéconomie — plateforme d’entraînement",
+    "section": "",
+    "text": "Cette plateforme accompagne les TD 1 et 2 et leurs compléments. Elle vous permet de vous tester à votre rythme, avec une difficulté qui augmente progressivement, et de savoir quoi revoir quand vous butez.\n\nComment travailler ? Lisez l’énoncé, essayez seul·e sur papier, puis saisissez votre réponse. En cas d’erreur : un message ciblé, des indices progressifs, et des liens vers les notions clés. La correction détaillée (en vert) est disponible, mais les exercices résolus sans elle sont marqués ★. Chaque exercice numérique a un bouton « Nouvelle instance » : autres valeurs, autant d’essais que vous voulez.\n\n\n\n\n\n\n\nNiveau 1 — Calculs numériques : appliquer une formule à des valeurs (demande, élasticité, surplus, coûts, équilibre).\nNiveau 2 — Lire et tracer : cliquer sur le bon point, lire une aire, tracer une demande inverse, repérer la perte sèche.\nNiveau 3 — Calculs littéraux : établir les expressions en fonction des paramètres (a, c, d, \\alpha, \\beta, \\gamma…). Votre réponse est vérifiée sur des valeurs numériques aléatoires : toute forme équivalente est acceptée.\nNiveau 4 — Problèmes de synthèse : enchaînements en plusieurs étapes (numérique, littéral, graphique, interprétation).\n\nLes niveaux ne sont pas verrouillés : un conseil s’affiche simplement si le niveau précédent est réussi à moins de 60 %.\n\nVotre progression est enregistrée uniquement dans votre navigateur (rien n’est envoyé). Elle disparaît si vous videz les données du site ou changez d’appareil : utilisez « Copier mon bilan » pour la transmettre à votre enseignant."
+  },
+  {
+    "objectID": "index.html#le-parcours",
+    "href": "index.html#le-parcours",
+    "title": "Microéconomie — plateforme d’entraînement",
+    "section": "",
+    "text": "Niveau 1 — Calculs numériques : appliquer une formule à des valeurs (demande, élasticité, surplus, coûts, équilibre).\nNiveau 2 — Lire et tracer : cliquer sur le bon point, lire une aire, tracer une demande inverse, repérer la perte sèche.\nNiveau 3 — Calculs littéraux : établir les expressions en fonction des paramètres (a, c, d, \\alpha, \\beta, \\gamma…). Votre réponse est vérifiée sur des valeurs numériques aléatoires : toute forme équivalente est acceptée.\nNiveau 4 — Problèmes de synthèse : enchaînements en plusieurs étapes (numérique, littéral, graphique, interprétation).\n\nLes niveaux ne sont pas verrouillés : un conseil s’affiche simplement si le niveau précédent est réussi à moins de 60 %.\n\nVotre progression est enregistrée uniquement dans votre navigateur (rien n’est envoyé). Elle disparaît si vous videz les données du site ou changez d’appareil : utilisez « Copier mon bilan » pour la transmettre à votre enseignant."
+  },
+  {
     "objectID": "a-propos.html",
     "href": "a-propos.html",
     "title": "À propos",
@@ -82,19 +96,5 @@
     "title": "Notions clés",
     "section": "",
     "text": "Varian, Introduction à la microéconomie : chapitres sur les préférences et l’utilité, la demande, le surplus du consommateur, les coûts, l’offre de la firme concurrentielle et le monopole."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Microéconomie — plateforme d’entraînement",
-    "section": "",
-    "text": "Cette plateforme accompagne les TD 1 et 2 et leurs compléments. Elle vous permet de vous tester à votre rythme, avec une difficulté qui augmente progressivement, et de savoir quoi revoir quand vous butez.\n\nComment travailler ? Lisez l’énoncé, essayez seul·e sur papier, puis saisissez votre réponse. En cas d’erreur : un message ciblé, des indices progressifs, et des liens vers les notions clés. La correction détaillée (en vert) est disponible, mais les exercices résolus sans elle sont marqués ★. Chaque exercice numérique a un bouton « Nouvelle instance » : autres valeurs, autant d’essais que vous voulez.\n\n\n\n\n\n\n\nNiveau 1 — Calculs numériques : appliquer une formule à des valeurs (demande, élasticité, surplus, coûts, équilibre).\nNiveau 2 — Lire et tracer : cliquer sur le bon point, lire une aire, tracer une demande inverse, repérer la perte sèche.\nNiveau 3 — Calculs littéraux : établir les expressions en fonction des paramètres (a, c, d, \\alpha, \\beta, \\gamma…). Votre réponse est vérifiée sur des valeurs numériques aléatoires : toute forme équivalente est acceptée.\nNiveau 4 — Problèmes de synthèse : enchaînements en plusieurs étapes (numérique, littéral, graphique, interprétation).\n\nLes niveaux ne sont pas verrouillés : un conseil s’affiche simplement si le niveau précédent est réussi à moins de 60 %.\n\nVotre progression est enregistrée uniquement dans votre navigateur (rien n’est envoyé). Elle disparaît si vous videz les données du site ou changez d’appareil : utilisez « Copier mon bilan » pour la transmettre à votre enseignant."
-  },
-  {
-    "objectID": "index.html#le-parcours",
-    "href": "index.html#le-parcours",
-    "title": "Microéconomie — plateforme d’entraînement",
-    "section": "",
-    "text": "Niveau 1 — Calculs numériques : appliquer une formule à des valeurs (demande, élasticité, surplus, coûts, équilibre).\nNiveau 2 — Lire et tracer : cliquer sur le bon point, lire une aire, tracer une demande inverse, repérer la perte sèche.\nNiveau 3 — Calculs littéraux : établir les expressions en fonction des paramètres (a, c, d, \\alpha, \\beta, \\gamma…). Votre réponse est vérifiée sur des valeurs numériques aléatoires : toute forme équivalente est acceptée.\nNiveau 4 — Problèmes de synthèse : enchaînements en plusieurs étapes (numérique, littéral, graphique, interprétation).\n\nLes niveaux ne sont pas verrouillés : un conseil s’affiche simplement si le niveau précédent est réussi à moins de 60 %.\n\nVotre progression est enregistrée uniquement dans votre navigateur (rien n’est envoyé). Elle disparaît si vous videz les données du site ou changez d’appareil : utilisez « Copier mon bilan » pour la transmettre à votre enseignant."
   }
 ]
