@@ -376,6 +376,22 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="doublemarge">Double marge et intégration verticale</h3>
 <p>Deux monopoles vendent des intrants complémentaires : <span class="math inline">p=m_1p_1+m_2p_2</span>, <span class="math inline">\pi_i=m_ip_i\,(a-m_1p_1-m_2p_2)-F</span>. En posant <span class="math inline">x_i=m_ip_i</span> : meilleures réponses <span class="math inline">x_1=\dfrac{a-x_2}{2}</span>, <span class="math inline">x_2=\dfrac{a-x_1}{2}</span>, d’où <span class="math inline">x_i=\dfrac a3</span>, <span class="math inline">p=\dfrac{2a}{3}</span>, <span class="math inline">q=\dfrac a3</span>, <span class="math inline">\pi_i=\dfrac{a^2}{9}-F</span>. Après fusion : <span class="math inline">p=\dfrac a2</span>, <span class="math inline">q=\dfrac a2</span>, <span class="math inline">\Pi=\dfrac{a^2}{4}-2F</span>. Le prix baisse et le bien-être augmente de <span class="math inline">\dfrac{7a^2}{72}</span> : chaque monopole ignore l’effet de sa marge sur la demande adressée à l’autre (externalité).</p>
 </section>
+<section id="verticale" class="level3">
+<h3 class="anchored" data-anchor-id="verticale">Double marge verticale (chaîne amont–aval)</h3>
+<p>Un monopole amont (coût <span class="math inline">c</span>) vend un intrant au prix de gros <span class="math inline">w</span> à un monopole aval (<span class="math inline">P(q)=a-q</span>, 1 unité d’intrant par unité de bien). L’aval choisit <span class="math inline">q=\dfrac{a-w}{2}</span>, <span class="math inline">p=\dfrac{a+w}{2}</span>. L’amont maximise <span class="math inline">(w-c)\dfrac{a-w}{2}</span> : <span class="math inline">w^*=\dfrac{a+c}{2}</span>. D’où <span class="math inline">q=\dfrac{a-c}{4}</span>, <span class="math inline">p_{dec}=\dfrac{3a+c}{4}</span>, <span class="math inline">\pi_u=\dfrac{(a-c)^2}{8}</span>, <span class="math inline">\pi_d=\dfrac{(a-c)^2}{16}</span>.</p>
+<p>Chaîne intégrée : <span class="math inline">q=\dfrac{a-c}{2}</span>, <span class="math inline">p=\dfrac{a+c}{2}</span>, <span class="math inline">\Pi=\dfrac{(a-c)^2}{4}</span>. Gain de bien-être de l’intégration : <span class="math inline">\dfrac{5(a-c)^2}{32}</span> ; perte sèche décentralisée : <span class="math inline">\dfrac{9(a-c)^2}{32}</span>.</p>
+<p><strong>Remèdes :</strong> intégration, ou contrat. Tarif en deux parties (<span class="math inline">w=c</span> + redevance fixe <span class="math inline">T=\dfrac{(a-c)^2}{4}</span>), prix plafond de revente, franchise.</p>
+</section>
+<section id="cournot" class="level3">
+<h3 class="anchored" data-anchor-id="cournot">Concurrence de Cournot (double marge horizontale)</h3>
+<p>Les firmes choisissent simultanément leurs quantités <span class="math inline">q_i</span>, avec <span class="math inline">P=a-\sum q_j</span>. Meilleure réponse : <span class="math inline">q_i=\dfrac{a-c-\sum_{j\neq i}q_j}{2}</span>. À <span class="math inline">n</span> firmes identiques : <span class="math inline">q^*=\dfrac{a-c}{n+1}</span>, <span class="math inline">p^*=\dfrac{a+nc}{n+1}</span>, <span class="math inline">\pi=\dfrac{(a-c)^2}{(n+1)^2}</span>. Duopole : <span class="math inline">q^*=\dfrac{a-c}{3}</span>, <span class="math inline">p^*=\dfrac{a+2c}{3}</span>, <span class="math inline">\pi=\dfrac{(a-c)^2}{9}</span>, <span class="math inline">DWL=\dfrac{(a-c)^2}{18}</span>.</p>
+<p>Coûts asymétriques : <span class="math inline">q_1^*=\dfrac{a-2c_1+c_2}{3}</span>. Collusion : chaque firme gagne <span class="math inline">\dfrac{(a-c)^2}{8}&gt;\dfrac{(a-c)^2}{9}</span>, mais dévier (en réponse à <span class="math inline">\dfrac{a-c}{4}</span>) rapporte <span class="math inline">\dfrac{9(a-c)^2}{64}</span> : le cartel est instable. Fusion de deux firmes sur trois sans synergie : non rentable (paradoxe de la fusion).</p>
+<p><strong>Lien avec la verticale :</strong> si l’amont est monopole et l’aval en Cournot à <span class="math inline">n</span> firmes, <span class="math inline">w^*=\dfrac{a+c}{2}</span> (indépendant de <span class="math inline">n</span>), <span class="math inline">Q=\dfrac{n(a-c)}{2(n+1)}</span> ; pour <span class="math inline">n\to\infty</span> la double marge verticale disparaît (prix du monopole intégré).</p>
+</section>
+<section id="lerner" class="level3">
+<h3 class="anchored" data-anchor-id="lerner">Indice de Lerner et concentration</h3>
+<p><span class="math inline">L=\dfrac{p-c}{p}</span> mesure le pouvoir de marché. Monopole : <span class="math inline">L=\dfrac1\varepsilon</span>. Cournot à <span class="math inline">n</span> firmes identiques : <span class="math inline">L=\dfrac{a-c}{a+nc}</span>, et plus généralement <span class="math inline">L=\dfrac{HHI}{\varepsilon}</span> avec <span class="math inline">HHI=\sum_i s_i^2</span> (indice de Herfindahl, <span class="math inline">=\dfrac1n</span> pour <span class="math inline">n</span> firmes identiques). Plus le marché est concentré et la demande inélastique, plus la marge relative est forte.</p>
+</section>
 </section>
 <section id="pour-aller-plus-loin" class="level2 pv-sectionh">
 <h2 class="pv-sectionh anchored" data-anchor-id="pour-aller-plus-loin">Pour aller plus loin</h2>
@@ -792,7 +808,7 @@ window.Quarto = {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Microéconomie · Pascaline Vincent [Cours de Lionel Richefort]</p>
+<p>Microéconomie · Pascaline Vincent (Cours de Lionel Richefort)</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

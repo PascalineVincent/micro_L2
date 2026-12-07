@@ -801,4 +801,286 @@
   I['n4-06#4'] = ['À prix identique, le surplus dépend de la forme des préférences (courbure de la demande) : comparer les surplus oblige à regarder la demande entière, pas seulement le prix.'];
   I['n4-07#1'] = ['À l’optimum social, tout le bien-être revient aux consommateurs (profit nul si coût marginal constant sans coût fixe) : c’est la référence pour mesurer la perte sèche.'];
 
+
+  /* ============ AJOUT v1.2 — double marge verticale et concurrence de Cournot (horizontale) ============ */
+  PV.NOTIONS.verticale = 'Double marge verticale (chaîne amont–aval)';
+  PV.NOTIONS.cournot = 'Concurrence de Cournot (double marge horizontale)';
+  PV.NOTIONS.lerner = 'Indice de Lerner et concentration';
+  var S6 = 'Double marge verticale', S7 = 'Oligopole de Cournot (horizontal)';
+  var VG = function () { var t = pick([[12, 4], [10, 2], [18, 2], [20, 4], [14, 2], [22, 6]]); return { a: t[0], c: t[1] }; };
+  var CG = function () { var t = pick([[12, 3], [15, 3], [18, 6], [20, 2], [24, 6], [10, 1]]); return { a: t[0], c: t[1] }; };
+  var NG = function () { var n = pick([3, 4, 5]), c = pick([1, 2, 3]), kk = (n + 1) * pick([2, 3, 4]); return { a: c + kk, c: c, n: n }; };
+  var vi = function (P) { return M('a=' + P.a + ',\\ c=' + P.c); };
+  var vIntro = function (P) { return 'Un monopole amont (coût unitaire ' + M('c') + ') vend un intrant au prix de gros ' + M('w') + ' à un monopole aval qui transforme 1 unité d\u2019intrant en 1 unité de bien final, sans autre coût\u00a0; ' + M('P(q)=a-q') + ' (' + vi(P) + ').'; };
+  var sV = function () { var c = 0.5 + Math.random() * 3; return { a: c + 3 + Math.random() * 10, c: c }; };
+
+  /* ---------- Niveau 1 ---------- */
+  ex('n1-18', 1, 'monopole', S6, 'Prix de gros du monopole amont', ['verticale', 'monopole'], {
+    kind: 'num', gen: VG,
+    stmt: function (P) { return vIntro(P) + ' L\u2019aval choisit ' + M('q=\\frac{a-w}{2}') + '. L\u2019amont maximise ' + M('(w-c)\\,\\frac{a-w}{2}') + '. Calcule le prix de gros ' + M('w^*') + '.'; },
+    answer: function (P) { return (P.a + P.c) / 2; },
+    hints: function () { return ['Dérive ' + M('(w-c)(a-w)') + ' par rapport à ' + M('w') + ' et annule.']; },
+    steps: function (P) { return [M('\\frac{d}{dw}\\big[(w-c)(a-w)\\big]=a-w-(w-c)=a+c-2w=0') + '.', M('w^*=\\dfrac{a+c}{2}=\\dfrac{' + P.a + '+' + P.c + '}{2}=' + f((P.a + P.c) / 2)) + '.']; },
+    interp: function () { return ['L\u2019amont se comporte en monopole sur l\u2019intrant\u00a0: il fait payer le prix de monopole du bien final, ' + M('\\frac{a+c}{2}') + '. Le prix de gros est déjà majoré par rapport au coût ' + M('c') + ', ce qui fait monter le coût marginal de l\u2019aval\u00a0: première marge.']; }
+  });
+  ex('n1-19', 1, 'monopole', S6, 'Prix final de la chaîne verticale décentralisée', ['verticale', 'monopole'], {
+    kind: 'num', gen: VG,
+    stmt: function (P) { return vIntro(P) + ' L\u2019aval, de coût marginal ' + M('w^*=\\frac{a+c}{2}') + ', fixe le prix de monopole ' + M('p=\\frac{a+w^*}{2}') + '. Calcule ' + M('p') + '.'; },
+    answer: function (P) { return (3 * P.a + P.c) / 4; },
+    hints: function () { return ['Monopole de coût marginal ' + M('w') + '\u00a0: ' + M('p=\\frac{a+w}{2}') + '.']; },
+    steps: function (P) { var w = (P.a + P.c) / 2; return [M('w^*=' + f(w)) + ', ' + M('p=\\dfrac{' + P.a + '+' + f(w) + '}{2}=' + f((3 * P.a + P.c) / 4)) + '.', 'Forme littérale\u00a0: ' + M('p=\\dfrac{3a+c}{4}') + '.']; },
+    interp: function (P) { return ['Le prix final ' + M('\\frac{3a+c}{4}') + ' dépasse le prix d\u2019un monopole intégré ' + M('\\frac{a+c}{2}=' + f((P.a + P.c) / 2)) + '\u00a0: deux marges successives, c\u2019est la double marge verticale.']; }
+  });
+  ex('n1-20', 1, 'monopole', S7, 'Duopole de Cournot : quantité par firme', ['cournot', 'nash', 'monopole'], {
+    kind: 'num', gen: CG,
+    stmt: function (P) { return 'Deux firmes identiques (coût marginal ' + M('c') + ', pas de coût fixe) vendent un bien homogène, ' + M('P(Q)=a-Q') + ', ' + M('Q=q_1+q_2') + ' (' + vi(P) + '). Elles choisissent simultanément leur quantité. Calcule la quantité de chaque firme à l\u2019équilibre de Cournot.'; },
+    answer: function (P) { return (P.a - P.c) / 3; },
+    hints: function () { return ['Meilleure réponse\u00a0: ' + M('q_1=\\frac{a-c-q_2}{2}') + '\u00a0; à l\u2019équilibre symétrique ' + M('q_1=q_2=q') + '.']; },
+    steps: function (P) { var kk = P.a - P.c; return [M('\\pi_1=(a-q_1-q_2-c)\\,q_1\\Rightarrow a-c-2q_1-q_2=0\\Rightarrow q_1=\\dfrac{a-c-q_2}{2}') + '.', 'Symétrie\u00a0: ' + M('q=\\dfrac{a-c-q}{2}\\Rightarrow 3q=a-c') + '.', M('q^*=\\dfrac{a-c}{3}=\\dfrac{' + kk + '}{3}=' + f(kk / 3)) + '.']; },
+    interp: function () { return ['Chaque firme traite la quantité de l\u2019autre comme donnée\u00a0: elle produit les deux tiers de ce qu\u2019un monopole produirait en l\u2019absence de rivale (' + M('\\frac{a-c}{2}') + ' pour le monopole). La production totale ' + M('\\frac{2(a-c)}{3}') + ' dépasse celle du monopole mais reste inférieure à ' + M('a-c') + '.']; },
+    wrong: [{ v: function (P) { return (P.a - P.c) / 4; }, msg: 'Ne confonds pas avec ' + M('\\frac{a-c}{4}') + ' (la moitié du monopole ' + M('/2') + ')\u00a0: en Cournot la meilleure réponse dépend de ' + M('q_2') + '.' }]
+  });
+  ex('n1-21', 1, 'monopole', S7, 'Duopole de Cournot : prix d\u2019équilibre', ['cournot', 'monopole'], {
+    kind: 'num', gen: CG,
+    stmt: function (P) { return 'Même duopole (' + vi(P) + '), avec ' + M('q_1^*=q_2^*=\\frac{a-c}{3}') + '. Calcule le prix d\u2019équilibre ' + M('p=a-Q') + '.'; },
+    answer: function (P) { return (P.a + 2 * P.c) / 3; },
+    hints: function () { return ['Quantité totale ' + M('Q=2q^*') + ', prix lu sur la demande.']; },
+    steps: function (P) { var kk = P.a - P.c; return [M('Q=\\dfrac{2(a-c)}{3}=' + f(2 * kk / 3)) + '.', M('p=a-Q=' + P.a + '-' + f(2 * kk / 3) + '=' + f((P.a + 2 * P.c) / 3)) + ', soit ' + M('\\dfrac{a+2c}{3}') + '.']; },
+    interp: function (P) { return ['Le prix de Cournot se situe entre le prix de monopole ' + M('\\frac{a+c}{2}=' + f((P.a + P.c) / 2)) + ' et le coût marginal ' + M('c=' + P.c) + '\u00a0: deux firmes ne suffisent pas à ramener le prix au coût (contrairement à Bertrand, où deux firmes suffisent).']; }
+  });
+  ex('n1-22', 1, 'monopole', S7, 'Cournot à n firmes : profit par firme', ['cournot', 'lerner', 'monopole'], {
+    kind: 'num', gen: NG,
+    stmt: function (P) { return P.n + ' firmes identiques (coût marginal ' + M('c') + '), ' + M('P(Q)=a-Q') + ', ' + vi(P) + '. À l\u2019équilibre de Cournot, ' + M('q^*=\\frac{a-c}{n+1}') + '. Calcule le profit de chaque firme.'; },
+    answer: function (P) { return Math.pow((P.a - P.c) / (P.n + 1), 2); },
+    hints: function () { return ['Profit ' + M('=(p-c)\\,q^*') + ' avec ' + M('p-c=\\frac{a-c}{n+1}') + '.']; },
+    steps: function (P) { var kk = P.a - P.c, qq = kk / (P.n + 1); return [M('Q=nq^*=' + f(P.n * qq) + ',\\ p=a-Q=' + f(P.a - P.n * qq) + ',\\ p-c=' + f(qq)) + '.', M('\\pi=(p-c)\\,q^*=' + f(qq) + '\\times' + f(qq) + '=' + f(qq * qq)) + ', soit ' + M('\\dfrac{(a-c)^2}{(n+1)^2}') + '.']; },
+    interp: function () { return ['Plus il y a de firmes, plus la marge ' + M('p-c=\\frac{a-c}{n+1}') + ' et le profit par firme ' + M('\\frac{(a-c)^2}{(n+1)^2}') + ' diminuent\u00a0; à la limite ' + M('n\\to\\infty') + ' on retrouve la concurrence parfaite (' + M('p\\to c') + ', profit nul).']; }
+  });
+
+  /* ---------- Niveau 2 ---------- */
+  ex('n2-15', 2, 'monopole', S6, 'Repérer le prix de gros (graphique)', ['verticale', 'graph', 'monopole'], {
+    kind: 'click', gen: VG,
+    stmt: function (P) { return 'Dans le plan ' + M('(q,p)') + ' (' + vi(P) + ')\u00a0: la demande ' + M('D') + ', la recette marginale de l\u2019aval ' + M('R_a=a-2q') + ' (c\u2019est la <b>demande d\u2019intrant</b>), la recette marginale de l\u2019amont ' + M('R_u=a-4q') + ' et le coût ' + M('c') + '. Clique sur le point de la demande d\u2019intrant qui donne le prix de gros ' + M('w^*') + ' (quantité où ' + M('R_u=c') + ').'; },
+    plot: function (P) {
+      var a = P.a, c = P.c;
+      return { xmin: 0, xmax: a, ymin: 0, ymax: a * 1.05, xlabel: 'q', ylabel: 'prix', curves: [
+        { f: function (q) { return a - q; }, color: '#3D6C99', label: 'D', lpos: [a * 0.12] },
+        { f: function (q) { return a - 2 * q; }, color: '#2E6B3C', label: 'demande d\u2019intrant', lpos: [a * 0.34] },
+        { f: function (q) { return a - 4 * q; }, color: '#4A5A6A', label: 'Rm amont', lpos: [a * 0.12] },
+        { f: function () { return c; }, color: '#9C5518', label: 'c', lpos: [a * 0.9], dash: [6, 4] }] };
+    },
+    target: function (P) { return { x: (P.a - P.c) / 4, y: (P.a + P.c) / 2 }; },
+    reveal: function (P) { var x = (P.a - P.c) / 4, y = (P.a + P.c) / 2; return { points: [{ x: x, y: y, label: '(q, w*)' }], vlines: [{ x: x, y1: y, label: 'q' }], hlines: [{ y: y, x1: x, label: 'w*' }] }; },
+    hints: function () { return ['Quantité\u00a0: ' + M('R_u=c') + '. Puis remonte jusqu\u2019à la demande d\u2019intrant (courbe verte) pour lire ' + M('w^*') + '.']; },
+    steps: function (P) { return [M('R_u=c\\iff a-4q=c\\Rightarrow q=\\dfrac{a-c}{4}=' + f((P.a - P.c) / 4)) + '.', 'Le prix de gros se lit sur la demande d\u2019intrant\u00a0: ' + M('w^*=a-2q=' + f((P.a + P.c) / 2)) + '.']; },
+    interp: function () { return ['L\u2019amont est un monopole face à une «\u00a0demande d\u2019intrant\u00a0» déjà amputée de la marge de l\u2019aval\u00a0: sa recette marginale ' + M('a-4q') + ' est deux fois plus pentue que celle d\u2019un monopole intégré. D\u2019où une quantité de moitié moindre.']; }
+  });
+  ex('n2-16', 2, 'monopole', S6, 'Perte sèche de la chaîne décentralisée', ['verticale', 'perte', 'bienetre'], {
+    kind: 'num', gen: VG,
+    stmt: function (P) { return vIntro(P) + ' La chaîne décentralisée produit ' + M('q_{dec}=\\frac{a-c}{4}') + '\u00a0; l\u2019optimum social est ' + M('q_c=a-c') + '. Calcule la perte sèche ' + M('W(q_c)-W(q_{dec})') + '.'; },
+    answer: function (P) { return 9 * Math.pow(P.a - P.c, 2) / 32; },
+    hints: function () { return ['Rappel\u00a0: ' + M('W(q_c)-W(q)=\\frac12(q_c-q)^2') + '.']; },
+    steps: function (P) { var kk = P.a - P.c; return [M('q_c-q_{dec}=' + kk + '-' + f(kk / 4) + '=' + f(3 * kk / 4)) + '.', M('DWL=\\dfrac12\\left(' + f(3 * kk / 4) + '\\right)^2=' + f(9 * kk * kk / 32)) + ', soit ' + M('\\dfrac{9(a-c)^2}{32}') + '.', 'Contrôle\u00a0: ' + M('W_c=\\frac{(a-c)^2}{2}=' + f(kk * kk / 2) + ',\\ W_{dec}=\\frac{7(a-c)^2}{32}=' + f(7 * kk * kk / 32)) + '.']; },
+    interp: function (P) { return ['Perte sèche de ' + M('\\frac{9}{16}') + ' du bien-être optimal, contre ' + M('\\frac14') + ' pour un monopole intégré (' + M('\\frac{(a-c)^2}{8}=' + f(Math.pow(P.a - P.c, 2) / 8)) + ')\u00a0: la double marge est plus coûteuse pour la société qu\u2019un monopole simple.']; }
+  });
+  ex('n2-17', 2, 'monopole', S7, 'Équilibre de Cournot dans le plan (q1, q2)', ['cournot', 'nash', 'graph'], {
+    kind: 'click', gen: CG,
+    stmt: function (P) { return 'Duopole de Cournot (' + vi(P) + ')\u00a0: les droites sont les courbes de réaction de la firme 1 (bleu) et de la firme 2 (ambre) dans le plan ' + M('(q_1,q_2)') + '. Clique sur l\u2019équilibre de Cournot-Nash.'; },
+    plot: function (P) {
+      var kk = P.a - P.c;
+      return { xmin: 0, xmax: kk, ymin: 0, ymax: kk, xlabel: 'q1', ylabel: 'q2', curves: [
+        { f: function (x) { return kk - 2 * x; }, color: '#3D6C99', label: 'R1', lpos: [kk * 0.1] },
+        { f: function (x) { return (kk - x) / 2; }, color: '#9C5518', label: 'R2', lpos: [kk * 0.8] }] };
+    },
+    target: function (P) { var kk = P.a - P.c; return { x: kk / 3, y: kk / 3 }; },
+    reveal: function (P) { var kk = P.a - P.c; return { points: [{ x: kk / 3, y: kk / 3, label: '(q*, q*)' }], vlines: [{ x: kk / 3, y1: kk / 3, label: 'q1*' }], hlines: [{ y: kk / 3, x1: kk / 3, label: 'q2*' }] }; },
+    hints: function () { return ['À l\u2019équilibre, les deux courbes de réaction sont satisfaites\u00a0: intersection.']; },
+    steps: function (P) { var kk = P.a - P.c; return ['R1\u00a0: ' + M('q_2=a-c-2q_1') + '\u00a0; R2\u00a0: ' + M('q_2=\\frac{a-c-q_1}{2}') + '.', M('a-c-2q_1=\\dfrac{a-c-q_1}{2}\\Rightarrow q_1=\\dfrac{a-c}{3}=' + f(kk / 3)) + ', puis ' + M('q_2=' + f(kk / 3)) + '.']; },
+    interp: function () { return ['Les courbes de réaction sont décroissantes (quantités substituts stratégiques)\u00a0: si l\u2019autre produit plus, je produis moins. Contrairement à la double marge de 2.1 (compléments, où les prix se corrigent), ici les quantités se substituent.']; }
+  });
+  ex('n2-18', 2, 'monopole', S7, 'Perte sèche du duopole de Cournot', ['cournot', 'perte', 'bienetre'], {
+    kind: 'num', gen: CG,
+    stmt: function (P) { return 'Duopole de Cournot (' + vi(P) + ')\u00a0: ' + M('Q_{C}=\\frac{2(a-c)}{3}') + '\u00a0; optimum social ' + M('Q_c=a-c') + '. Calcule la perte sèche.'; },
+    answer: function (P) { return Math.pow(P.a - P.c, 2) / 18; },
+    hints: function () { return [M('DWL=\\frac12(Q_c-Q_C)^2') + '.']; },
+    steps: function (P) { var kk = P.a - P.c; return [M('Q_c-Q_C=' + kk + '-' + f(2 * kk / 3) + '=' + f(kk / 3)) + '.', M('DWL=\\dfrac12\\left(' + f(kk / 3) + '\\right)^2=' + f(kk * kk / 18)) + ', soit ' + M('\\dfrac{(a-c)^2}{18}') + '.']; },
+    interp: function (P) { return ['Perte sèche ' + M('\\frac{(a-c)^2}{18}') + ' < monopole ' + M('\\frac{(a-c)^2}{8}') + '\u00a0: plus de rivaux, moins de perte. Avec ' + M('n') + ' firmes, ' + M('DWL=\\frac{(a-c)^2}{2(n+1)^2}') + ' (par exemple ' + M('n=1\\Rightarrow\\frac{(a-c)^2}{8}') + ').']; }
+  });
+  ex('n2-19', 2, 'monopole', S7, 'Collusion\u00a0: la tentation de dévier', ['cournot', 'nash', 'monopole'], {
+    kind: 'num', gen: function () { return { a: 0, c: 0, k: pick([8, 16, 24]) }; },
+    stmt: function (P) { return 'Deux firmes (coût marginal ' + M('c') + ', ' + M('P=a-Q') + ', ' + M('a-c=' + P.k) + ') s\u2019entendent pour produire la quantité de monopole ' + M('\\frac{a-c}{2}') + ', soit ' + M('\\frac{a-c}{4}') + ' chacune. La firme 1 triche et choisit sa meilleure réponse à ' + M('q_2=\\frac{a-c}{4}') + '. Calcule son profit après déviation.'; },
+    answer: function (P) { return 9 * P.k * P.k / 64; },
+    hints: function () { return ['Meilleure réponse\u00a0: ' + M('q_1=\\frac{(a-c)-q_2}{2}') + '\u00a0; puis ' + M('\\pi_1=(a-c-q_1-q_2)\\,q_1') + '.']; },
+    steps: function (P) { var k = P.k; return [M('q_1=\\dfrac{' + k + '-' + f(k / 4) + '}{2}=' + f(3 * k / 8)) + '.', M('p-c=' + k + '-' + f(3 * k / 8) + '-' + f(k / 4) + '=' + f(3 * k / 8)) + '.', M('\\pi_1=' + f(3 * k / 8) + '\\times' + f(3 * k / 8) + '=' + f(9 * k * k / 64)) + '.', 'Comparaison\u00a0: collusion ' + M('\\frac{k^2}{8}=' + f(k * k / 8)) + ', Cournot ' + M('\\frac{k^2}{9}=' + f(k * k / 9)) + '.']; },
+    interp: function (P) { return ['Profit de déviation ' + M(f(9 * P.k * P.k / 64)) + ' > profit de collusion ' + M(f(P.k * P.k / 8)) + ' > profit de Cournot ' + M(f(P.k * P.k / 9)) + '\u00a0: chaque firme a intérêt à tricher, d\u2019où l\u2019instabilité d\u2019un cartel (dilemme du prisonnier). La collusion ne tient que si le jeu est répété et la menace de punition crédible.']; }
+  });
+
+  /* ---------- Niveau 3 ---------- */
+  var kbs = function () { return ''; };
+  LIT('n3-37', 'monopole', S6, 'Prix de gros du monopole amont', ['verticale', 'maths-opt'],
+    vIntro({ a: 'a', c: 'c' }).replace(' (' + M('a=a,\\ c=c') + ')', '') + ' Le monopole aval, de coût ' + M('w') + ', vend ' + M('q=\\frac{a-w}{2}') + '. Exprime le prix de gros optimal ' + M('w^*') + ' (' + kb('a') + ', ' + kb('c') + ').', ['a', 'c'], function (e) { return (e.a + e.c) / 2; }, sV, {
+      hints: function () { return ['Maximise ' + M('(w-c)\\frac{a-w}{2}') + ' en ' + M('w') + '.']; },
+      steps: function () { return [M('\\pi_u=(w-c)\\dfrac{a-w}{2}\\Rightarrow\\pi_u\u2032=\\dfrac{a+c-2w}{2}=0') + '.', M('w^*=\\dfrac{a+c}{2}') + ' (CSO\u00a0: ' + M('-1<0') + ').']; },
+      interp: function () { return ['L\u2019amont fixe le prix de monopole de l\u2019intrant. Mais l\u2019aval, qui en dépend, ajoute une seconde marge\u00a0: les prix s\u2019empilent le long de la chaîne.']; }
+    });
+  LIT('n3-38', 'monopole', S6, 'Prix final de la chaîne verticale', ['verticale', 'monopole'],
+    'Avec ' + M('w^*=\\frac{a+c}{2}') + ', l\u2019aval fixe ' + M('p=\\frac{a+w^*}{2}') + '. Exprime ' + M('p_{dec}') + ' puis la quantité ' + M('q_{dec}=a-p_{dec}') + '\u00a0; saisis <b>' + M('p_{dec}') + '</b> (' + kb('a') + ', ' + kb('c') + ').', ['a', 'c'], function (e) { return (3 * e.a + e.c) / 4; }, sV, {
+      hints: function () { return ['Remplace ' + M('w^*') + ' dans ' + M('\\frac{a+w}{2}') + '.']; },
+      steps: function () { return [M('p_{dec}=\\dfrac{a+\\frac{a+c}{2}}{2}=\\dfrac{3a+c}{4}') + '.', M('q_{dec}=a-p_{dec}=\\dfrac{a-c}{4}') + '.']; },
+      interp: function () { return ['Comparé au monopole intégré (' + M('\\frac{a+c}{2}') + '), le prix est plus élevé de ' + M('\\frac{a-c}{4}') + '\u00a0: c\u2019est le surcoût de la double marge, supporté par le consommateur.']; },
+      wrong: [{ ref: function (e) { return (e.a + e.c) / 2; }, msg: 'C\u2019est le prix de gros (ou le prix intégré), pas le prix final décentralisé.' }]
+    });
+  LIT('n3-39', 'societe', S6, 'Gain de bien-être de l\u2019intégration verticale', ['verticale', 'bienetre'],
+    'Sans coût fixe, ' + M('W(q)=(a-c)q-\\frac{q^2}{2}') + '. Chaîne décentralisée\u00a0: ' + M('q=\\frac{a-c}{4}') + '\u00a0; chaîne intégrée\u00a0: ' + M('q=\\frac{a-c}{2}') + '. Exprime ' + M('W_{int}-W_{dec}') + ' (' + kb('a') + ', ' + kb('c') + ').', ['a', 'c'], function (e) { return 5 * Math.pow(e.a - e.c, 2) / 32; }, sV, {
+      hints: function () { return [M('W_{int}=\\frac{3(a-c)^2}{8}') + ' et ' + M('W_{dec}=\\frac{7(a-c)^2}{32}') + '.']; },
+      steps: function () { return [M('W_{dec}=\\dfrac{(a-c)^2}{4}-\\dfrac{(a-c)^2}{32}=\\dfrac{7(a-c)^2}{32}') + '.', M('W_{int}=\\dfrac{(a-c)^2}{2}-\\dfrac{(a-c)^2}{8}=\\dfrac{3(a-c)^2}{8}=\\dfrac{12(a-c)^2}{32}') + '.', M('W_{int}-W_{dec}=\\dfrac{5(a-c)^2}{32}') + '.']; },
+      interp: function () { return ['L\u2019intégration verticale (ou un contrat bien conçu) améliore tout le monde\u00a0: consommateurs (prix plus bas), producteurs (profit joint ' + M('\\frac{(a-c)^2}{4}') + ' contre ' + M('\\frac{3(a-c)^2}{16}') + ').']; }
+    });
+  LIT('n3-40', 'monopole', S6, 'Tarif en deux parties (redevance fixe)', ['verticale', 'monopole'],
+    'L\u2019amont propose à l\u2019aval un contrat «\u00a0prix de gros ' + M('w=c') + ' + redevance fixe ' + M('T') + '\u00a0». L\u2019aval, de coût marginal ' + M('c') + ', réalise alors un profit brut ' + M('\\pi_a(c)') + '\u00a0; l\u2019amont fixe ' + M('T') + ' pour lui prendre tout ce profit. Exprime ' + M('T') + ' (' + kb('a') + ', ' + kb('c') + ').', ['a', 'c'], function (e) { return Math.pow(e.a - e.c, 2) / 4; }, sV, {
+      hints: function () { return ['Profit d\u2019un monopole de coût marginal ' + M('c') + '.']; },
+      steps: function () { return ['À ' + M('w=c') + ', l\u2019aval produit ' + M('q=\\frac{a-c}{2}') + ' au prix ' + M('p=\\frac{a+c}{2}') + '.', M('\\pi_a=(p-c)q=\\dfrac{(a-c)^2}{4}=T') + '.']; },
+      interp: function () { return ['Le tarif binôme règle la double marge\u00a0: le prix de gros égal au coût marginal supprime la deuxième marge, et la redevance fixe sert à répartir le profit (l\u2019amont capte tout). On retrouve le résultat d\u2019une intégration verticale par contrat (franchise, redevance).']; }
+    });
+  var sC = function () { var c = 0.5 + Math.random() * 3; return { a: c + 3 + Math.random() * 10, c: c, d: 0.5 + Math.random() * 3, q: Math.random() * 4, n: 2 + Math.floor(Math.random() * 5), F: 1 + Math.random() * 3 }; };
+  var sC2 = function () { var P = sC(); return { a: P.a, c: P.c, q: P.q }; };
+  LIT('n3-41', 'monopole', S7, 'Cournot\u00a0: courbe de réaction', ['cournot', 'nash', 'maths-opt'],
+    'Deux firmes, coût marginal ' + M('c') + ', ' + M('P=a-q_1-q_2') + '. Exprime la meilleure réponse de la firme 1 à la quantité ' + M('q_2') + ' de l\u2019autre (saisis ' + kb('q') + ' pour ' + M('q_2') + ', ' + kb('a') + ', ' + kb('c') + ').', ['a', 'c', 'q'], function (e) { return (e.a - e.c - e.q) / 2; }, sC2, {
+      hints: function () { return ['Maximise ' + M('(a-c-q_1-q_2)\\,q_1') + ' en ' + M('q_1') + '.']; },
+      steps: function () { return [M('\\dfrac{\\partial\\pi_1}{\\partial q_1}=a-c-2q_1-q_2=0') + '.', M('q_1=\\dfrac{a-c-q_2}{2}') + ' (CSO\u00a0: ' + M('-2<0') + ').']; },
+      interp: function () { return ['Pente ' + M('-\\tfrac12') + '\u00a0: si l\u2019autre produit une unité de plus, je produis une demi-unité de moins (la baisse de prix rogne ma marge). C\u2019est le cœur du jeu en quantités.']; },
+      wrong: [{ ref: function (e) { return (e.a - e.c - e.q); }, msg: 'Il manque le facteur 2\u00a0: la dérivée de ' + M('-q_1^2') + ' est ' + M('-2q_1') + '.' }]
+    });
+  LIT('n3-42', 'monopole', S7, 'Cournot\u00a0: quantité d\u2019équilibre du duopole', ['cournot', 'nash'],
+    'Duopole symétrique de Cournot (coût marginal ' + M('c') + ', ' + M('P=a-Q') + '). Exprime ' + M('q^*') + ' par firme (' + kb('a') + ', ' + kb('c') + ').', ['a', 'c'], function (e) { return (e.a - e.c) / 3; }, sV, {
+      hints: function () { return ['À l\u2019équilibre symétrique ' + M('q=\\frac{a-c-q}{2}') + '.']; },
+      steps: function () { return [M('2q=a-c-q\\Rightarrow q^*=\\dfrac{a-c}{3}') + '.', M('Q^*=\\dfrac{2(a-c)}{3}') + '.']; },
+      interp: function () { return [M('Q^*=\\frac23(a-c)') + ' est entre la quantité de monopole (' + M('\\frac12(a-c)') + ') et la quantité concurrentielle (' + M('a-c') + ')\u00a0: la rivalité en quantités rapproche le marché de la concurrence, sans l\u2019atteindre.']; },
+      wrong: [{ ref: function (e) { return (e.a - e.c) / 2; }, msg: 'C\u2019est la quantité du monopole\u00a0; ici il faut tenir compte de la production du rival.' }]
+    });
+  LIT('n3-43', 'monopole', S7, 'Cournot\u00a0: prix d\u2019équilibre du duopole', ['cournot', 'monopole'],
+    'Avec ' + M('q^*=\\frac{a-c}{3}') + ' par firme, exprime le prix d\u2019équilibre ' + M('p^*=a-Q^*') + ' (' + kb('a') + ', ' + kb('c') + ').', ['a', 'c'], function (e) { return (e.a + 2 * e.c) / 3; }, sV, {
+      hints: function () { return [M('Q^*=2q^*') + '.']; },
+      steps: function () { return [M('p^*=a-\\dfrac{2(a-c)}{3}=\\dfrac{3a-2a+2c}{3}=\\dfrac{a+2c}{3}') + '.']; },
+      interp: function () { return ['Le prix est la moyenne pondérée ' + M('\\frac13a+\\frac23c') + '\u00a0: chaque firme supplémentaire rapproche le prix du coût marginal. Marge de Cournot\u00a0: ' + M('p^*-c=\\frac{a-c}{3}') + '.']; }
+    });
+  LIT('n3-44', 'monopole', S7, 'Cournot à n firmes\u00a0: quantité par firme', ['cournot', 'nash'],
+    ' ' + M('n') + ' firmes identiques, coût marginal ' + M('c') + ', ' + M('P=a-Q') + '. Résous ' + M('q=\\frac{a-c-(n-1)q}{2}') + ' et exprime ' + M('q^*') + ' (' + kb('a') + ', ' + kb('c') + ', ' + kb('n') + ').', ['a', 'c', 'n'], function (e) { return (e.a - e.c) / (e.n + 1); }, sC, {
+      hints: function () { return ['Regroupe les termes en ' + M('q') + '.']; },
+      steps: function () { return [M('2q=a-c-(n-1)q\\Rightarrow(n+1)q=a-c') + '.', M('q^*=\\dfrac{a-c}{n+1}') + ', ' + M('Q^*=\\dfrac{n(a-c)}{n+1}') + '.']; },
+      interp: function () { return ['' + M('n=1') + '\u00a0: monopole (' + M('\\frac{a-c}{2}') + ')\u00a0; ' + M('n=2') + '\u00a0: duopole (' + M('\\frac{a-c}{3}') + ' chacune)\u00a0; ' + M('n\\to\\infty') + '\u00a0: production totale ' + M('\\to a-c') + ' (concurrence parfaite). Cournot interpole entre monopole et concurrence.']; },
+      wrong: [{ ref: function (e) { return (e.a - e.c) / e.n; }, msg: 'Ce serait un partage égal de ' + M('a-c') + '. Le dénominateur est ' + M('n+1') + '.' }]
+    });
+  LIT('n3-45', 'monopole', S7, 'Cournot à n firmes\u00a0: profit par firme', ['cournot', 'lerner'],
+    'Avec ' + M('q^*=\\frac{a-c}{n+1}') + ', exprime le profit de chaque firme (' + kb('a') + ', ' + kb('c') + ', ' + kb('n') + ').', ['a', 'c', 'n'], function (e) { return Math.pow(e.a - e.c, 2) / Math.pow(e.n + 1, 2); }, sC, {
+      hints: function () { return ['Prix ' + M('p=a-nq^*') + ' puis marge ' + M('p-c') + '.']; },
+      steps: function () { return [M('p=a-\\dfrac{n(a-c)}{n+1}=\\dfrac{a+nc}{n+1},\\quad p-c=\\dfrac{a-c}{n+1}') + '.', M('\\pi=(p-c)q^*=\\dfrac{(a-c)^2}{(n+1)^2}') + '.']; },
+      interp: function () { return ['Le profit par firme décroît comme ' + M('\\frac{1}{(n+1)^2}') + ' alors que le profit de l\u2019industrie ' + M('\\frac{n(a-c)^2}{(n+1)^2}') + ' décroît lentement\u00a0: l\u2019entrée de firmes dissipe la rente mais bénéficie aux consommateurs.']; }
+    });
+  LIT('n3-46', 'monopole', S7, 'Cournot\u00a0: coûts asymétriques', ['cournot', 'nash', 'couts'],
+    'Deux firmes de coûts marginaux ' + M('c_1') + ' et ' + M('c_2') + ', ' + M('P=a-Q') + '. Exprime ' + M('q_1^*') + ' (saisis ' + kb('c') + ' pour ' + M('c_1') + ' et ' + kb('d') + ' pour ' + M('c_2') + ', ' + kb('a') + ').', ['a', 'c', 'd'], function (e) { return (e.a - 2 * e.c + e.d) / 3; }, sC, {
+      hints: function () { return ['Deux meilleures réponses\u00a0: ' + M('q_1=\\frac{a-c_1-q_2}{2}') + ', ' + M('q_2=\\frac{a-c_2-q_1}{2}') + '.']; },
+      steps: function () { return [M('q_1=\\dfrac{a-c_1}{2}-\\dfrac12\\cdot\\dfrac{a-c_2-q_1}{2}\\Rightarrow\\dfrac34q_1=\\dfrac{a-2c_1+c_2}{4}') + '.', M('q_1^*=\\dfrac{a-2c_1+c_2}{3}') + ', ' + M('q_2^*=\\dfrac{a-2c_2+c_1}{3}') + '.']; },
+      interp: function () { return ['La firme au coût plus bas produit davantage et gagne plus de parts de marché\u00a0: ' + M('q_1^*-q_2^*=c_2-c_1') + '. Un avantage de coût se renforce par l\u2019équilibre (effet «\u00a0parts de marché\u00a0»).']; }
+    });
+  LIT('n3-47', 'monopole', S7, 'Indice de Lerner à l\u2019équilibre de Cournot', ['lerner', 'cournot'],
+    'Avec ' + M('p^*=\\frac{a+nc}{n+1}') + ', exprime l\u2019indice de Lerner ' + M('L=\\frac{p^*-c}{p^*}') + ' (' + kb('a') + ', ' + kb('c') + ', ' + kb('n') + ').', ['a', 'c', 'n'], function (e) { return (e.a - e.c) / (e.a + e.n * e.c); }, sC, {
+      hints: function () { return [M('p^*-c=\\frac{a-c}{n+1}') + '.']; },
+      steps: function () { return [M('L=\\dfrac{(a-c)/(n+1)}{(a+nc)/(n+1)}=\\dfrac{a-c}{a+nc}') + '.']; },
+      interp: function () { return ['La marge relative baisse avec ' + M('n') + ' (concentration). Plus généralement, ' + M('L=\\dfrac{HHI}{\\varepsilon}') + ' (HHI = ' + M('1/n') + ' pour des firmes identiques)\u00a0: pouvoir de marché = concentration / élasticité de la demande.']; }
+    });
+  LIT('n3-48', 'monopole', S7, 'Entrée libre en Cournot', ['cournot', 'monopole'],
+    'Chaque firme a un coût fixe ' + M('F') + ' en plus du coût marginal ' + M('c') + '. En entrée libre, le profit brut ' + M('\\frac{(a-c)^2}{(n+1)^2}') + ' égale ' + M('F') + '. Exprime le nombre de firmes ' + M('n') + ' (' + kb('a') + ', ' + kb('c') + ', ' + kb('F') + ').', ['a', 'c', 'F'], function (e) { return (e.a - e.c) / Math.sqrt(e.F) - 1; }, sC, {
+      hints: function () { return ['Résous ' + M('\\frac{(a-c)^2}{(n+1)^2}=F') + ' en ' + M('n+1') + '.']; },
+      steps: function () { return [M('(n+1)^2=\\dfrac{(a-c)^2}{F}\\Rightarrow n+1=\\dfrac{a-c}{\\sqrt F}') + '.', M('n=\\dfrac{a-c}{\\sqrt F}-1') + '.']; },
+      interp: function () { return ['Le nombre de firmes est limité par le coût fixe (' + M('F') + ' élevé, peu d\u2019entrants)\u00a0: le marché est concentré à cause de la technologie, et non d\u2019une barrière artificielle. Le nombre d\u2019entrants à l\u2019équilibre libre est en général supérieur à l\u2019optimum social (effet de vol de clientèle).']; }
+    });
+
+  /* ---------- Niveau 4 ---------- */
+  var vG = function () { return VG(); };
+  ex('n4-10', 4, 'monopole', 'Problèmes de synthèse', 'La double marge verticale (chaîne amont–aval)', ['verticale', 'monopole', 'bienetre', 'perte'], {
+    gen: vG, intro: vIntro,
+    parts: [
+      { label: '1) Demande d\u2019intrant', kind: 'expr', vars: ['a', 'w'], sample: function () { return { a: 4 + Math.random() * 10, w: Math.random() * 3 }; }, stmt: function () { return 'Le monopole aval, de coût marginal ' + M('w') + ', maximise ' + M('(a-q-w)\\,q') + '. Exprime sa quantité ' + M('q(w)') + ' (' + kb('a') + ', ' + kb('w') + ').'; }, ref: function (e) { return (e.a - e.w) / 2; },
+        hints: function () { return ['CPO\u00a0: ' + M('a-2q-w=0') + '.']; }, steps: function () { return [M('a-2q-w=0\\Rightarrow q(w)=\\dfrac{a-w}{2}') + '.']; },
+        interp: function () { return ['C\u2019est la demande adressée à l\u2019amont (demande d\u2019intrant)\u00a0: le prix de gros joue pour l\u2019aval le rôle d\u2019un coût marginal. Plus ' + M('w') + ' est élevé, moins l\u2019aval produit.']; } },
+      { label: '2) Prix de gros', kind: 'num', stmt: function () { return 'Calcule le prix de gros optimal de l\u2019amont ' + M('w^*') + '.'; }, answer: function (P) { return (P.a + P.c) / 2; },
+        hints: function () { return ['Maximise ' + M('(w-c)\\frac{a-w}{2}') + '.']; }, steps: function (P) { return [M('w^*=\\dfrac{a+c}{2}=' + f((P.a + P.c) / 2)) + '.']; },
+        interp: function () { return ['L\u2019amont capte la moitié de l\u2019écart ' + M('a-c') + ' sous forme de marge ' + M('w^*-c') + '.']; } },
+      { label: '3) Prix final', kind: 'num', stmt: function () { return 'Calcule le prix final ' + M('p_{dec}') + ' payé par les consommateurs.'; }, answer: function (P) { return (3 * P.a + P.c) / 4; },
+        hints: function () { return [M('p=\\frac{a+w^*}{2}') + '.']; }, steps: function (P) { return [M('p_{dec}=\\dfrac{3a+c}{4}=' + f((3 * P.a + P.c) / 4)) + '.']; },
+        interp: function (P) { return ['Le consommateur paie ' + M('p_{dec}-c=\\frac{3(a-c)}{4}') + ' de marge cumulée, contre ' + M('\\frac{a-c}{2}') + ' avec un monopole intégré.']; } },
+      { label: '4) Profits', kind: 'num', stmt: function () { return 'Calcule le profit total de la chaîne ' + M('\\pi_u+\\pi_d') + ' (profit amont ' + M('\\frac{(a-c)^2}{8}') + ', aval ' + M('\\frac{(a-c)^2}{16}') + ').'; }, answer: function (P) { return 3 * Math.pow(P.a - P.c, 2) / 16; },
+        hints: function () { return ['Additionne les deux profits.']; }, steps: function (P) { var k = P.a - P.c; return [M('\\pi_u=(w^*-c)q=' + f(k * k / 8) + ',\\ \\pi_d=(p-w^*)q=' + f(k * k / 16)) + '.', M('\\pi_u+\\pi_d=\\dfrac{3(a-c)^2}{16}=' + f(3 * k * k / 16)) + '.']; },
+        interp: function () { return ['L\u2019amont gagne deux fois plus que l\u2019aval\u00a0: il est en position de force car il fixe son prix en premier. Mais le profit total de la chaîne est inférieur à celui d\u2019un monopole intégré (' + M('\\frac{(a-c)^2}{4}') + ').']; } },
+      { label: '5) Profit intégré', kind: 'num', stmt: function () { return 'Si l\u2019amont et l\u2019aval fusionnent, calcule le profit ' + M('\\Pi_{int}') + ' de la chaîne.'; }, answer: function (P) { return Math.pow(P.a - P.c, 2) / 4; },
+        hints: function () { return ['Monopole de coût ' + M('c') + '.']; }, steps: function (P) { var k = P.a - P.c; return [M('q=\\dfrac{a-c}{2},\\ p=\\dfrac{a+c}{2},\\ \\Pi=\\dfrac{(a-c)^2}{4}=' + f(k * k / 4)) + '.']; },
+        interp: function () { return ['Le profit intégré dépasse la somme des profits décentralisés de ' + M('\\frac{(a-c)^2}{16}') + '\u00a0: le «\u00a0gâteau\u00a0» est plus grand quand on supprime la double marge.']; } },
+      { label: '6) Gain de bien-être', kind: 'num', stmt: function () { return 'Calcule ' + M('W_{int}-W_{dec}') + ' (en utilisant ' + M('W(q)=(a-c)q-\\frac{q^2}{2}') + ').'; }, answer: function (P) { return 5 * Math.pow(P.a - P.c, 2) / 32; },
+        hints: function () { return [M('q_{int}=\\frac{a-c}{2}') + ', ' + M('q_{dec}=\\frac{a-c}{4}') + '.']; }, steps: function (P) { var k = P.a - P.c; return [M('W_{int}-W_{dec}=\\dfrac{12k^2-7k^2}{32}=\\dfrac{5k^2}{32}=' + f(5 * k * k / 32)) + ' (avec ' + M('k=a-c') + ').']; },
+        interp: function () { return ['Les consommateurs et les producteurs gagnent tous deux à l\u2019intégration\u00a0: amélioration de Pareto, donc argument fort pour tolérer la fusion verticale.']; } },
+      { label: '7) Cause', kind: 'mcq', stmt: function () { return 'Quelle est l\u2019origine de l\u2019inefficacité\u00a0?'; }, choices: function () { return ['L\u2019aval ajoute sa marge à un prix de gros qui contient déjà celle de l\u2019amont', 'Les coûts fixes sont dupliqués', 'L\u2019amont produit trop']; }, correct: function () { return 0; },
+        steps: function () { return ['Deux marges successives\u00a0: chacun maximise son profit sans tenir compte de l\u2019effet de sa marge sur le profit de l\u2019autre.']; },
+        interp: function () { return ['Externalité verticale négative\u00a0: l\u2019amont ne prend pas en compte que sa marge réduit la demande qu\u2019adresse l\u2019aval, ce qui lui coûte à lui-même.']; } },
+      { label: '8) Remède', kind: 'mcq', stmt: function () { return 'Quel contrat rétablit l\u2019efficacité sans intégration\u00a0?'; }, choices: function () { return ['Tarif en deux parties\u00a0: ' + M('w=c') + ' plus une redevance fixe ' + M('T=\\frac{(a-c)^2}{4}'), 'Un prix de gros plus élevé', 'Un coût fixe supplémentaire pour l\u2019aval']; }, correct: function () { return 0; },
+        steps: function () { return ['Avec ' + M('w=c') + ', l\u2019aval produit comme un monopole intégré\u00a0; la redevance fixe transfère son profit à l\u2019amont.']; },
+        interp: function () { return ['Le prix de gros au coût marginal supprime la double marge\u00a0; la redevance fixe est un simple transfert de profit, sans effet sur les quantités. C\u2019est le principe des contrats de franchise ou de licence.']; } }
+    ]
+  });
+  ex('n4-11', 4, 'monopole', 'Problèmes de synthèse', 'Oligopole de Cournot (double marge horizontale)', ['cournot', 'nash', 'bienetre', 'lerner'], {
+    gen: CG,
+    intro: function (P) { return 'Deux firmes (coût marginal ' + M('c') + ', pas de coût fixe) vendent un bien homogène, ' + M('P=a-Q') + ' (' + vi(P) + '), et choisissent leurs quantités simultanément.'; },
+    parts: [
+      { label: '1) Courbe de réaction', kind: 'expr', vars: ['a', 'c', 'q'], sample: sC2, stmt: function () { return 'Courbe de réaction de la firme 1 (' + kb('q') + ' pour ' + M('q_2') + ').'; }, ref: function (e) { return (e.a - e.c - e.q) / 2; },
+        hints: function () { return ['CPO\u00a0: ' + M('a-c-2q_1-q_2=0') + '.']; }, steps: function () { return [M('q_1=\\dfrac{a-c-q_2}{2}') + '.']; },
+        interp: function () { return ['La firme réduit sa production quand l\u2019autre augmente la sienne\u00a0: les quantités sont des substituts stratégiques.']; } },
+      { label: '2) Quantité d\u2019équilibre', kind: 'num', stmt: function () { return 'Quantité ' + M('q^*') + ' de chaque firme.'; }, answer: function (P) { return (P.a - P.c) / 3; },
+        hints: function () { return ['Symétrie ' + M('q_1=q_2') + '.']; }, steps: function (P) { return [M('q^*=\\dfrac{a-c}{3}=' + f((P.a - P.c) / 3)) + '.']; },
+        interp: function () { return ['Chaque firme produit ' + M('\\frac23') + ' de la quantité qu\u2019elle produirait seule (' + M('\\frac{a-c}{2}') + ').']; } },
+      { label: '3) Prix', kind: 'num', stmt: function () { return 'Prix d\u2019équilibre ' + M('p^*') + '.'; }, answer: function (P) { return (P.a + 2 * P.c) / 3; },
+        hints: function () { return [M('p=a-2q^*') + '.']; }, steps: function (P) { return [M('p^*=a-\\dfrac{2(a-c)}{3}=' + f((P.a + 2 * P.c) / 3)) + '.']; },
+        interp: function () { return ['Le prix est inférieur au prix de monopole mais supérieur au coût\u00a0: marge ' + M('\\frac{a-c}{3}') + '. Contraste avec Bertrand, où deux firmes suffisent à ramener le prix au coût.']; } },
+      { label: '4) Profit', kind: 'num', stmt: function () { return 'Profit de chaque firme.'; }, answer: function (P) { return Math.pow(P.a - P.c, 2) / 9; },
+        hints: function () { return [M('(p-c)q^*') + '.']; }, steps: function (P) { var k = P.a - P.c; return [M('\\pi=\\dfrac{a-c}{3}\\times\\dfrac{a-c}{3}=' + f(k * k / 9)) + '.']; },
+        interp: function () { return ['Deux firmes en Cournot gagnent chacune moins que la moitié du profit de monopole ' + M('\\frac{(a-c)^2}{8}') + '\u00a0: la rivalité transfère du profit aux consommateurs.']; } },
+      { label: '5) Bien-être', kind: 'num', stmt: function () { return 'Bien-être total ' + M('W=U(Q)-cQ') + ' à l\u2019équilibre.'; }, answer: function (P) { return 4 * Math.pow(P.a - P.c, 2) / 9; },
+        hints: function () { return [M('W=\\Sc+\\pi_1+\\pi_2') + ', ' + M('\\Sc=\\frac{Q^2}{2}') + '.']; }, steps: function (P) { var k = P.a - P.c; return [M('\\Sc=\\dfrac{(2k/3)^2}{2}=' + f(2 * k * k / 9) + ',\\ \\pi_1+\\pi_2=' + f(2 * k * k / 9)) + '.', M('W=\\dfrac{4k^2}{9}=' + f(4 * k * k / 9)) + '.']; },
+        interp: function () { return ['Classement du bien-être\u00a0: concurrence ' + M('\\frac{k^2}{2}') + ' > Cournot ' + M('\\frac{4k^2}{9}') + ' > monopole ' + M('\\frac{3k^2}{8}') + '.']; } },
+      { label: '6) Collusion', kind: 'num', stmt: function () { return 'Si les deux firmes colludent (quantité de monopole partagée), quel est le profit de chacune\u00a0?'; }, answer: function (P) { return Math.pow(P.a - P.c, 2) / 8; },
+        hints: function () { return ['Profit de monopole ' + M('\\frac{(a-c)^2}{4}') + ' partagé en deux.']; }, steps: function (P) { var k = P.a - P.c; return [M('\\dfrac{(a-c)^2}{4}\\Big/2=' + f(k * k / 8)) + '.']; },
+        interp: function () { return ['La collusion est meilleure pour chacune que le Cournot (' + M('\\frac{k^2}{8}>\\frac{k^2}{9}') + ') mais pire pour les consommateurs\u00a0: c\u2019est ce que les autorités de concurrence combattent.']; } },
+      { label: '7) Stabilité', kind: 'mcq', stmt: function () { return 'Le cartel est-il stable en jeu unique\u00a0?'; }, choices: function () { return ['Non\u00a0: chaque firme a intérêt à produire plus que sa quote-part', 'Oui, car le profit est plus élevé', 'Oui, car les courbes de réaction sont décroissantes']; }, correct: function () { return 0; },
+        steps: function () { return ['Dévier rapporte ' + M('\\frac{9k^2}{64}>\\frac{k^2}{8}') + ' (' + M('k=a-c') + ').']; },
+        interp: function () { return ['Dilemme du prisonnier\u00a0: coopérer est collectivement meilleur, mais individuellement on est tenté de tricher. Sans répétition ni sanction, l\u2019équilibre est le Cournot.']; } },
+      { label: '8) Fusion de deux firmes sur trois', kind: 'num', stmt: function () { return 'Trois firmes identiques (' + M('q^*=\\frac{a-c}{4},\\ \\pi=\\frac{(a-c)^2}{16}') + '), puis deux fusionnent sans gain d\u2019efficacité (duopole). Calcule la variation du profit cumulé des deux firmes fusionnées\u00a0: ' + M('\\frac{(a-c)^2}{9}-2\\frac{(a-c)^2}{16}') + '.'; }, answer: function (P) { return -Math.pow(P.a - P.c, 2) / 72; },
+        hints: function () { return ['Réduis au dénominateur 144.']; }, steps: function (P) { var k = P.a - P.c; return [M('\\dfrac{k^2}{9}-\\dfrac{k^2}{8}=\\dfrac{8k^2-9k^2}{72}=-\\dfrac{k^2}{72}=' + f(-k * k / 72)) + '.']; },
+        interp: function () { return ['Paradoxe de la fusion\u00a0: sans synergie, les firmes fusionnées perdent. La firme non fusionnée profite de la réduction de production (passager clandestin). Une fusion horizontale n\u2019est rentable que si elle abaisse les coûts ou concerne une grande part du marché.']; } }
+    ]
+  });
+  var uG = function () { var n = pick([1, 2, 3, 4]), c = pick([1, 2]), m = pick([1, 2]); return { n: n, c: c, a: c + 2 * (n + 1) * m, m: m }; };
+  ex('n4-12', 4, 'monopole', 'Problèmes de synthèse', 'Amont monopole, aval en Cournot (marges verticale et horizontale)', ['verticale', 'cournot', 'monopole', 'lerner'], {
+    gen: uG,
+    intro: function (P) { return 'Un monopole amont (coût ' + M('c') + ') vend à ' + M('n=' + P.n) + ' firmes aval identiques, en concurrence de Cournot, à un prix de gros ' + M('w') + '. Une unité d\u2019intrant donne une unité de bien final, sans autre coût\u00a0; ' + M('P=a-Q') + ', ' + M('a=' + P.a + ',\\ c=' + P.c) + '.'; },
+    parts: [
+      { label: '1) Demande d\u2019intrant', kind: 'expr', vars: ['a', 'w', 'n'], sample: function () { return { a: 4 + Math.random() * 10, w: Math.random() * 3, n: 1 + Math.floor(Math.random() * 5) }; }, stmt: function () { return 'À prix de gros ' + M('w') + ', les ' + M('n') + ' firmes aval produisent ' + M('q=\\frac{a-w}{n+1}') + ' chacune. Exprime la quantité totale ' + M('Q(w)') + ' (' + kb('a') + ', ' + kb('w') + ', ' + kb('n') + ').'; }, ref: function (e) { return e.n * (e.a - e.w) / (e.n + 1); },
+        hints: function () { return [M('Q=nq') + '.']; }, steps: function () { return [M('Q(w)=\\dfrac{n(a-w)}{n+1}') + '.']; },
+        interp: function () { return ['C\u2019est la demande d\u2019intrant adressée à l\u2019amont. Plus il y a de firmes aval, plus la demande est sensible au prix de gros (tend vers ' + M('a-w') + ').']; } },
+      { label: '2) Prix de gros', kind: 'num', stmt: function () { return 'Prix de gros ' + M('w^*') + ' maximisant ' + M('(w-c)Q(w)') + '.'; }, answer: function (P) { return (P.a + P.c) / 2; },
+        hints: function () { return ['Le facteur ' + M('\\frac{n}{n+1}') + ' est une constante.']; }, steps: function (P) { return [M('(w-c)(a-w)\\Rightarrow w^*=\\dfrac{a+c}{2}=' + f((P.a + P.c) / 2)) + '.']; },
+        interp: function () { return ['Le prix de gros ne dépend pas de ' + M('n') + '\u00a0: le facteur ' + M('\\frac{n}{n+1}') + ' multiplie le profit de l\u2019amont mais ne change pas son maximum. L\u2019amont fait toujours payer le prix de monopole de l\u2019intrant.']; } },
+      { label: '3) Prix final', kind: 'num', stmt: function () { return 'Prix final ' + M('p=a-Q(w^*)') + '.'; }, answer: function (P) { return P.a - P.n * (P.a - P.c) / (2 * (P.n + 1)); },
+        hints: function () { return ['Quantité totale ' + M('Q=\\frac{n(a-c)}{2(n+1)}') + '.']; }, steps: function (P) { var k = P.a - P.c, Q = P.n * k / (2 * (P.n + 1)); return [M('Q=\\dfrac{' + P.n + '\\times' + k + '}{2\\times' + (P.n + 1) + '}=' + f(Q)) + '.', M('p=' + P.a + '-' + f(Q) + '=' + f(P.a - Q)) + '.']; },
+        interp: function (P) { return ['Pour ' + M('n=1') + ', on retrouve la double marge verticale (' + M('p=\\frac{3a+c}{4}') + ')\u00a0; la concurrence aval fait baisser le prix à mesure que ' + M('n') + ' croît.']; } },
+      { label: '4) Profit de l\u2019amont', kind: 'num', stmt: function () { return 'Profit de l\u2019amont ' + M('(w^*-c)Q') + '.'; }, answer: function (P) { return P.n * Math.pow(P.a - P.c, 2) / (4 * (P.n + 1)); },
+        hints: function () { return [M('w^*-c=\\frac{a-c}{2}') + '.']; }, steps: function (P) { var k = P.a - P.c; return [M('\\pi_u=\\dfrac{a-c}{2}\\cdot\\dfrac{n(a-c)}{2(n+1)}=' + f(P.n * k * k / (4 * (P.n + 1)))) + '.']; },
+        interp: function () { return ['Le profit de l\u2019amont croît avec ' + M('n') + ' et tend vers ' + M('\\frac{(a-c)^2}{4}') + ' (profit d\u2019un monopole intégré)\u00a0: plus l\u2019aval est concurrentiel, plus l\u2019amont capte la rente.']; } },
+      { label: '5) Limite', kind: 'num', stmt: function () { return 'Quand ' + M('n\\to\\infty') + ', vers quel prix final tend ' + M('p') + '\u00a0?'; }, answer: function (P) { return (P.a + P.c) / 2; },
+        hints: function () { return [M('\\frac{n}{n+1}\\to1') + '.']; }, steps: function (P) { return [M('Q\\to\\dfrac{a-c}{2},\\ p\\to a-\\dfrac{a-c}{2}=\\dfrac{a+c}{2}=' + f((P.a + P.c) / 2)) + '.']; },
+        interp: function () { return ['Avec un aval parfaitement concurrentiel, la marge aval disparaît\u00a0: reste seule la marge amont, et le prix final égale le prix de monopole intégré. La double marge verticale s\u2019efface.']; } },
+      { label: '6) Interprétation', kind: 'mcq', stmt: function () { return 'Pourquoi la double marge disparaît-elle quand ' + M('n') + ' grandit\u00a0?'; }, choices: function () { return ['Parce que la concurrence aval ramène la marge de l\u2019aval vers zéro, il ne reste que la marge de l\u2019amont', 'Parce que l\u2019amont baisse son prix de gros', 'Parce que la demande devient plus élastique']; }, correct: function () { return 0; },
+        steps: function () { return ['La marge aval ' + M('p-w^*=\\frac{a-w^*}{n+1}') + ' tend vers 0.']; },
+        interp: function () { return ['Une marge verticale n\u2019existe que si l\u2019aval a du pouvoir de marché. Ici la concurrence aval protège les consommateurs de l\u2019empilement des marges (mais pas de celle de l\u2019amont).']; } }
+    ]
+  });
+
 })();
